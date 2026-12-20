@@ -1,4 +1,4 @@
-local RixerLibrary = loadstring(game:HttpGet(('https://raw.githubusercontent.com/cnPthPiGon/CM9/refs/heads/main/Library.lua')))()
+local RixerLibrary = loadstring(game:HttpGet(('https://raw.githubusercontent.com/cnPthPiGon/CM9/refs/heads/main/LibraryV3.lua')))()
 
 local Window = RixerLibrary:MakeWindow({
     Name = "Destroyer hub",
