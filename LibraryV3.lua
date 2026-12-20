@@ -72,7 +72,7 @@ local function getScreenSize(sg)
     return size
 end
 
-local clickSound = new("Sound", {Parent = SoundService, SoundId = "rbxassetid://123677837372386", Volume = 5})
+local clickSound = new("Sound", {Parent = SoundService, SoundId = "rbxassetid://138567614125924", Volume = 5})
 
 function Library:MakeWindow(opts)
     opts = opts or {}
