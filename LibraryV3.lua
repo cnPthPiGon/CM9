@@ -72,7 +72,7 @@ local function getScreenSize(sg)
     return size
 end
 
-local clickSound = new("Sound", {Parent = SoundService, SoundId = "rbxassetid://16208317412", Volume = 5})
+local clickSound = new("Sound", {Parent = SoundService, SoundId = "rbxassetid://123677837372386", Volume = 5})
 
 function Library:MakeWindow(opts)
     opts = opts or {}
@@ -712,38 +712,6 @@ function Library:MakeWindow(opts)
                 Parent=btn
             })
 
-            local chip = new("Frame",{
-                Name="IconChip",
-                AnchorPoint=Vector2.new(0.5,0.5),
-                Position=UDim2.new(0,25,0.5,0),
-                Size=UDim2.new(0,34,0,34),
-                BackgroundColor3=Theme.Accent,
-                BackgroundTransparency=0.86,
-                BorderSizePixel=0,
-                ZIndex=1,
-                Parent=btn
-            })
-            new("UICorner",{CornerRadius=UDim.new(0,8),Parent=chip})
-            new("UIStroke",{
-                Color=Theme.Accent,
-                Thickness=1,
-                Transparency=0.72,
-                ApplyStrokeMode=Enum.ApplyStrokeMode.Border,
-                Parent=chip
-            })
-
-            -- Logo fixe sur tous les boutons
-            local icon = new("ImageLabel",{
-                Name="Icon",
-                Image="rbxassetid://9468220156",
-                BackgroundTransparency=1,
-                Size=UDim2.new(0,20,0,20),
-                AnchorPoint=Vector2.new(0.5,0.5),
-                Position=UDim2.new(0,25,0.5,0),
-                ZIndex=2,
-                Parent=btn
-            })
-
             local label = new("TextLabel",{
                 Name="Label",
                 Text=opts.Name or "Button",
@@ -751,8 +719,8 @@ function Library:MakeWindow(opts)
                 Font=Enum.Font.GothamMedium,
                 TextSize=14,
                 BackgroundTransparency=1,
-                Position=UDim2.new(0,54,0,0),
-                Size=UDim2.new(1,-84,1,0),
+                Position=UDim2.new(0,16,0,0),
+                Size=UDim2.new(1,-46,1,0),
                 TextXAlignment=Enum.TextXAlignment.Left,
                 TextTruncate=Enum.TextTruncate.AtEnd,
                 ZIndex=2,
@@ -813,7 +781,6 @@ function Library:MakeWindow(opts)
                 hovered = true
                 TweenService:Create(btn,TweenInfo.new(0.12,Enum.EasingStyle.Quad),{BackgroundColor3=Theme.ButtonHover}):Play()
                 tween(btnStroke, InfoFast, {Color=Theme.Accent, Transparency=0.45})
-                tween(chip, InfoFast, {BackgroundTransparency=0.72})
                 tween(chevron, InfoFast, {TextColor3=Theme.Accent, TextTransparency=0, Position=UDim2.new(1,-8,0.5,-1)})
                 sheenGradient.Offset = Vector2.new(-1,0)
                 tween(sheenGradient, InfoSweep, {Offset=Vector2.new(1,0)})
@@ -822,21 +789,15 @@ function Library:MakeWindow(opts)
                 hovered = false
                 TweenService:Create(btn,TweenInfo.new(0.12,Enum.EasingStyle.Quad),{BackgroundColor3=Theme.Button}):Play()
                 tween(btnStroke, InfoFast, {Color=Theme.Stroke, Transparency=0.3})
-                tween(chip, InfoFast, {BackgroundTransparency=0.86, Size=UDim2.new(0,34,0,34)})
-                tween(icon, InfoFast, {Size=UDim2.new(0,20,0,20)})
                 tween(chevron, InfoFast, {TextColor3=Theme.TextDim, TextTransparency=0.35, Position=UDim2.new(1,-12,0.5,-1)})
                 tween(flash, InfoFast, {BackgroundTransparency=1})
             end)
             btn.MouseButton1Down:Connect(function()
                 tween(flash, InfoPress, {BackgroundTransparency=0.9})
-                tween(chip, InfoPress, {Size=UDim2.new(0,30,0,30)})
-                tween(icon, InfoPress, {Size=UDim2.new(0,17,0,17)})
                 tween(btnStroke, InfoPress, {Color=Theme.Accent, Transparency=0.1})
             end)
             btn.MouseButton1Up:Connect(function()
                 tween(flash, InfoFast, {BackgroundTransparency=1})
-                tween(chip, InfoFast, {Size=UDim2.new(0,34,0,34)})
-                tween(icon, InfoFast, {Size=UDim2.new(0,20,0,20)})
                 tween(btnStroke, InfoFast, {Color=hovered and Theme.Accent or Theme.Stroke, Transparency=hovered and 0.45 or 0.3})
             end)
             btn.MouseButton1Click:Connect(function()
