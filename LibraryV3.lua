@@ -200,7 +200,6 @@ function Library:MakeWindow(opts)
         Parent = divider
     })
 
-    -- Logo avatar dynamique en haut
     local logo = new("ImageLabel", {
         Name = "LogoAvatar",
         Image = "https://www.roblox.com/headshot-thumbnail/image?userId="..LocalPlayer.UserId.."&width=420&height=420&format=png",
@@ -467,7 +466,6 @@ function Library:MakeWindow(opts)
         Parent = pageHeader
     })
 
-    -- Drag window
     do
         local dragging, dragInput, dragStart, startPos
         local function update(input)
@@ -505,7 +503,6 @@ function Library:MakeWindow(opts)
     Window._tabsColumn = tabsColumn
     Window._pages = pages
 
-    -- Minimisation
     local minimized = false
     local savedSize = main.Size
     toggleBtn.MouseButton1Click:Connect(function()
@@ -561,7 +558,6 @@ function Library:MakeWindow(opts)
         end
     end
 
-    -- MakeTab
     function Window:MakeTab(tabInfo)
         tabInfo = tabInfo or {}
         local tabName = tabInfo.Name or "Tab"
@@ -607,7 +603,6 @@ function Library:MakeWindow(opts)
         new("UIGradient",{Color = ColorSequence.new(Theme.Accent, Theme.AccentAlt), Rotation = 90, Parent = indicator})
 
         local tabIconLabel = nil
-        -- Icon à la fin du bouton
         if tabIcon ~= "" then
             local icon = new("ImageLabel",{
                 Name="Icon",
